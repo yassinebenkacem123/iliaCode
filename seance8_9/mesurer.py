@@ -69,7 +69,7 @@ if __name__ == "__main__":
     justes = sum(juste(d, t) for d, t in juges)
     maisons = sum(arrete and maison(d, t) for d, (t, arrete) in zip(jeu, sorties))
     bits = [b for f in sorted(Path("mis_de_cote").glob("*.py")) for b in surprises(modele, f.read_text(encoding="utf-8"))]
-    L = sum(bits) / len(bits)
+    L = sum(bits) / len(bits) # entropie moyenne par token
 
     print(f"moteur {modele}")
     print(f"  taux de réponses  {reponses}/{len(jeu)} = {reponses / len(jeu):.2f}")
