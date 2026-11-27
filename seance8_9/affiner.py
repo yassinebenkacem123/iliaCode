@@ -1,3 +1,4 @@
+
 import json
 import random
 import sys
@@ -15,12 +16,11 @@ moteur.enable_input_require_grads()
 
 # Improved LoRA configuration
 moteur = get_peft_model(moteur, LoraConfig(
-    r=16,
-    lora_alpha=32,
+    r=32,
+    lora_alpha=64,
     lora_dropout=0.05,
     target_modules=[
         "q_proj", "k_proj", "v_proj", "o_proj",
-        "gate_proj", "up_proj", "down_proj"
     ],
     task_type="CAUSAL_LM"
 ))
@@ -44,10 +44,10 @@ def exemple(paire):
 
 paires = json.load(open("paires.json", encoding="utf-8"))
 
-adam = torch.optim.AdamW(entraines, lr=1e-4)
+adam = torch.optim.AdamW(entraines, lr=8e-5)
 
 random.seed(0)
-for epoque in range(5):
+for epoque in range(3):
     random.shuffle(paires)
     pertes = []
     for paire in paires:
