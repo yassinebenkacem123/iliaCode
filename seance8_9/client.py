@@ -43,7 +43,7 @@ def demander(texte, type_demande, modele="moteur", n_max=400):
         }
     )
     
-    with urllib.request.urlopen(requete, timeout=300) as reponse:
+    with urllib.request.urlopen(requete, timeout=500) as reponse:
         choix = json.loads(reponse.read())["choices"][0]
     
     
